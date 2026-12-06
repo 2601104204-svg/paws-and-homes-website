@@ -30,6 +30,7 @@
       <nav>
         <a href="#adopt">Adopt</a>
         <a href="#alerts">Community Alerts</a>
+        <a href="login.html?loggedout=true" class="btn-logout-nav">Log Out</a> 
       </nav>
     </div>
   </header>
@@ -270,5 +271,96 @@
     }
   </script>
 
+
+<!-- Auth Required Pop-Up Modal -->
+<div id="authGateModal" class="modal-backdrop">
+  <div class="modal-box auth-gate-box">
+    <button type="button" class="modal-close" onclick="closeAuthGate()">✕</button>
+    <div class="gate-icon">🐾</div>
+    <h3>Hold on, Pet Lover!</h3>
+    <p>Please <strong>Log In</strong> if you already have an account, or <strong>Sign Up</strong> with your details and adoption pledge before adopting a pet.</p>
+    
+    <div class="gate-actions">
+      <a href="login.html?mode=login" class="btn-adopt">Log In (I have an account)</a>
+      <a href="login.html?mode=signup" class="btn-primary">Sign Up (New Adopter)</a>
+    </div>
+  </div>
+</div>
+
+<!-- 1. Auth Required Pop-Up Modal (When trying to adopt while logged out) -->
+  <div id="authGateModal" class="modal-backdrop">
+    <div class="modal-box auth-gate-box">
+      <button type="button" class="modal-close" onclick="closeAuthGate()">✕</button>
+      <div class="gate-icon">🐾</div>
+      <h3>Hold on, Pet Lover!</h3>
+      <p>Please <strong>Log In</strong> if you already have an account, or <strong>Sign Up</strong> with your details and adoption pledge before adopting a pet.</p>
+      
+      <div class="gate-actions">
+        <a href="login.html" class="btn-adopt btn-login-gate">Log In (I have an account)</a>
+        <a href="login.html?mode=signup" class="btn-primary">Sign Up (New Adopter)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Log Out Confirmation Pop-Up Modal ("Are you sure? Yes or No") -->
+  <div id="logoutConfirmModal" class="modal-backdrop">
+    <div class="modal-box auth-gate-box">
+      <button type="button" class="modal-close" onclick="closeLogoutModal()">✕</button>
+      <div class="gate-icon">👋</div>
+      <h3>Are you sure you want to log out?</h3>
+      <p>You will need to log back in if you want to submit an adoption inquiry.</p>
+      
+      <div class="logout-confirm-actions">
+        <a href="login.html?loggedout=true" class="btn-adopt btn-yes-logout">Yes, Log Out</a>
+        <button type="button" class="btn-primary btn-no-stay" onclick="closeLogoutModal()">No, Stay</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const currentUser = localStorage.getItem("pawsUser");
+    const nav = document.querySelector(".navbar nav");
+    
+    if (nav && !document.querySelector(".btn-logout-nav")) {
+      const authLink = document.createElement("a");
+      if (currentUser) {
+        authLink.href = "#";
+        authLink.textContent = "Log Out";
+        authLink.className = "btn-logout-nav";
+        // Open the "Are you sure?" modal instead of logging out immediately
+        authLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.getElementById("logoutConfirmModal").classList.add("active");
+        });
+      } else {
+        authLink.href = "login.html";
+        authLink.textContent = "Log In";
+        authLink.className = "btn-logout-nav";
+      }
+      nav.appendChild(authLink);
+    }
+
+    function closeAuthGate() {
+      document.getElementById("authGateModal").classList.remove("active");
+    }
+
+    function closeLogoutModal() {
+      document.getElementById("logoutConfirmModal").classList.remove("active");
+    }
+
+    // Intercept clicks on pet cards or "Adopt Me" buttons if not logged in
+    document.addEventListener("click", function (e) {
+      if (e.target.closest("#authGateModal") || e.target.closest("#logoutConfirmModal")) return;
+
+      const clickedAdopt = e.target.closest(".btn-adopt") || e.target.closest(".pet-card");
+      if (clickedAdopt && !localStorage.getItem("pawsUser")) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        document.getElementById("authGateModal").classList.add("active");
+      }
+    }, true);
+  </script>
+
 </body>
 </html>
+  

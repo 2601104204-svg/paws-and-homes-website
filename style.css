@@ -236,6 +236,8 @@ nav a:hover {
 }
 
 .tag {
+  background-color: #FFF8E7;
+  color: #3d2b24;
   font-size: 0.85rem;
   font-weight: 700;
   padding: 4px 12px;
@@ -586,4 +588,290 @@ footer {
     font-size: 0.75rem;
     font-weight: 700;
   }
+}
+/* =========================================
+   LOGIN / SIGN UP / LOGOUT PAGE STYLES
+   ========================================= */
+.auth-wrapper {
+  min-height: calc(100vh - 150px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-card {
+  background-color: #f3e3ce;
+  border: 4px solid #5c443c;
+  border-radius: 28px;
+  box-shadow: 0 8px 0 #5c443c;
+  max-width: 440px;
+  width: 100%;
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.logout-banner {
+  background-color: #d8f3dc;
+  border: 2.5px solid #5c443c;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #2f2822;
+  margin-bottom: 18px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background-color: #e6d3c1;
+  padding: 6px;
+  border-radius: 20px;
+  border: 3px solid #5c443c;
+  margin-bottom: 20px;
+}
+
+.auth-tab {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 2.5px solid transparent;
+  background: transparent;
+  color: #5c443c;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.auth-tab.active {
+  background-color: #ffe8a3;
+  border-color: #5c443c;
+  box-shadow: 0 3px 0 #5c443c;
+  color: #3d2b24;
+}
+
+.auth-card h2 {
+  font-size: 1.9rem;
+  color: #3d2b24;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  font-size: 0.95rem;
+  color: #5c443c;
+  margin-bottom: 22px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.input-group label {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #3d2b24;
+  padding-left: 4px;
+}
+
+.input-group input {
+  font-family: "Nunito", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 11px 14px;
+  border-radius: 16px;
+  border: 3px solid #5c443c;
+  background-color: #fffaf4;
+  color: #3d2b24;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.input-group input:focus {
+  outline: none;
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.auth-form .btn-adopt {
+  margin-top: 8px;
+}
+
+.auth-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 2.5px dashed #dec3a4;
+}
+
+.auth-footer a {
+  color: #5c443c;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+.btn-logout-nav {
+  background-color: #ffd6a5;
+  border: 2.5px solid #5c443c;
+  box-shadow: 0 2px 0 #5c443c;
+}
+
+.btn-logout-nav:hover {
+  background-color: #ffadad !important;
+}
+/* =========================================
+   DIGITAL SIGNATURE & AUTH POPUP STYLES
+   ========================================= */
+.signature-section {
+  background-color: #fffaf4;
+  border: 2.5px dashed #5c443c;
+  border-radius: 18px;
+  padding: 14px;
+  margin-top: 4px;
+}
+
+.agreement-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #3d2b24;
+  margin-bottom: 12px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.agreement-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #e08e6d;
+  cursor: pointer;
+}
+
+.sig-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.sig-header label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #5c443c;
+}
+
+.btn-clear-sig {
+  font-family: "Nunito", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background-color: #ffd6a5;
+  color: #3d2b24;
+  border: 2px solid #5c443c;
+  border-radius: 10px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+.btn-clear-sig:hover {
+  background-color: #ffadad;
+}
+
+#sigCanvas {
+  width: 100%;
+  height: 120px;
+  background-color: #ffffff;
+  border: 2.5px solid #5c443c;
+  border-radius: 14px;
+  cursor: crosshair;
+  touch-action: none;
+  display: block;
+}
+
+.sig-error {
+  color: #c1121f;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-top: 6px;
+}
+
+/* Auth Gate Modal Box */
+.auth-gate-box {
+  max-width: 440px;
+  text-align: center;
+  background-color: #f3e3ce;
+}
+
+.gate-icon {
+  font-size: 2.6rem;
+  margin-bottom: 6px;
+}
+
+.auth-gate-box h3 {
+  font-size: 1.75rem;
+  color: #3d2b24;
+  margin-bottom: 8px;
+}
+
+.auth-gate-box p {
+  font-size: 0.98rem;
+  color: #5c443c;
+  margin-bottom: 22px;
+}
+
+.gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gate-actions a {
+  text-decoration: none;
+  text-align: center;
+  width: 100%;
+}
+
+
+
+/* Side-by-side Yes / No buttons for Log Out Confirmation */
+.logout-confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.logout-confirm-actions a,
+.logout-confirm-actions button {
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  font-size: 1rem;
+  padding: 11px 14px;
+  cursor: pointer;
+}
+
+.btn-yes-logout {
+  background-color: #ffadad;
+}
+
+.btn-yes-logout:hover {
+  background-color: #ff8fa3;
 }
